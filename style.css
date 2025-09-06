@@ -1,0 +1,149 @@
+/* ====== CSS Variables ====== */
+:root {
+  --bg-black: #000;       /* Main background color */
+  --calc-black: #111;     /* Calculator card background */
+  --glow1: #0ff;          /* Primary glow color */
+  --glow2: #00f;          /* Secondary glow color */
+}
+
+/* ====== Global Styles ====== */
+html, body {
+  height: 100%;             /* Full height for flex centering */
+  margin: 0;                /* Remove default margin */
+  background: var(--bg-black); /* Set page background */
+  font-family: Arial, Helvetica, sans-serif; /* Default font */
+  display: flex;            /* Flex to center calculator */
+  align-items: center;      /* Vertical center */
+  justify-content: center;  /* Horizontal center */
+}
+
+/* ====== Calculator Card ====== */
+.calculator {
+  width: 360px;                  /* Fixed width */
+  padding: 20px;                 /* Inner spacing */
+  border-radius: 14px;           /* Rounded corners */
+  background: var(--calc-black); /* Dark background */
+  color: #fff;                   /* Text color */
+  box-shadow: 0 0 20px var(--glow1), 0 0 40px var(--glow2); /* Neon glow */
+  transition: box-shadow .25s ease; /* Smooth hover transition */
+}
+.calculator:hover {
+  box-shadow: 0 0 30px var(--glow1), 0 0 60px var(--glow2); /* Stronger glow on hover */
+}
+
+/* ====== Expression Display ====== */
+#exprDisplay {
+  min-height: 18px;               /* Minimum height */
+  color: var(--glow1);            /* Glow color */
+  text-align: right;              /* Align text right */
+  font-size: 14px;                /* Smaller font for expression */
+  margin-bottom: 6px;             /* Space below */
+  overflow: hidden;               /* Hide overflow */
+  white-space: nowrap;            /* Keep on one line */
+  text-overflow: ellipsis;        /* Show ... if too long */
+}
+
+/* ====== Main Display ====== */
+#display {
+  width: 100%;                   /* Full width */
+  font-size: 32px;               /* Big number display */
+  font-weight: 700;              /* Bold text */
+  text-align: right;             /* Right-aligned */
+  padding: 10px 12px;            /* Inner spacing */
+  margin-top: 5px;
+  margin-bottom: 14px;
+  border-radius: 10px;           /* Rounded corners */
+  border: none;                  /* Remove border */
+  background: #fff;              /* White background */
+  color: #000;                   /* Black text */
+  box-shadow: inset 0 0 10px var(--glow1); /* Inner glow */
+  box-sizing: border-box;        /* Include padding in width */
+}
+
+/* ====== Title ====== */
+.bg-title {
+  position: fixed;
+  top: 13%;               /* Vertical center */
+  left: 50%;              /* Horizontal center */
+  transform: translate(-50%, -50%); /* Adjust both X and Y to center */
+  font-size: 24px;
+  font-weight: bold;
+  color: rgba(0, 162, 255, 0.8);
+  text-shadow: 0 0 8px #00a2ff, 0 0 15px #0077cc;
+  writing-mode: horizontal-tb;
+  text-orientation: mixed;
+}
+
+
+/* ====== Buttons Grid ====== */
+.buttons-grid {
+  display: grid;                  /* Grid layout */
+  grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
+  gap: 10px;                      /* Space between buttons */
+}
+
+/* ====== Buttons Styles ====== */
+.buttons-grid button {
+  padding: 14px;                  /* Button size */
+  font-size: 18px;                /* Text size */
+  border-radius: 10px;            /* Rounded buttons */
+  border: none;                   /* No border */
+  cursor: pointer;                /* Pointer cursor */
+  background: #fff;               /* White background */
+  color: #000;                    /* Black text */
+  font-weight: 700;               /* Bold text */
+  transition: transform .12s ease, background .12s ease, color .12s ease; /* Smooth effects */
+}
+.buttons-grid button:active { 
+  transform: translateY(1px) scale(.995); /* Press effect */
+}
+.buttons-grid button:hover {
+  background: var(--glow1); /* Glow on hover */
+  color: #000;
+  transform: translateY(-3px); /* Lift effect */
+}
+
+/* ====== Operator and Memory Buttons ====== */
+.op { background: #f2f2f2; }       /* Operator buttons */
+.mem { background: #f7f7f7; font-weight: 600; } /* Memory buttons */
+
+/* ====== Equals Button ====== */
+#equals {
+  background: var(--glow1);       /* Neon color */
+  color: #000;
+  box-shadow: 0 0 12px var(--glow1); /* Glow */
+}
+#equals:hover {
+  background: var(--glow2);       /* Stronger glow */
+  color: #fff;
+}
+
+/* ====== History Section ====== */
+.history {
+  margin-top: 14px;
+  background: #000;                /* Black background */
+  padding: 8px;                    /* Inner padding */
+  border-radius: 8px;              /* Rounded corners */
+  box-shadow: inset 0 0 8px var(--glow1); /* Inner glow */
+  color: var(--glow1);             /* Text color */
+  font-size: 13px;
+  max-height: 90px;                /* Max height with scroll */
+  overflow-y: auto;                /* Scroll if overflow */
+}
+.history h4 {
+  margin: 0 0 6px 0;               /* Spacing */
+  color: #9ef;                     /* Title color */
+  font-size: 13px;
+  font-weight: 600;
+}
+.history ul {
+  list-style: none;                /* Remove bullets */
+  padding: 0;
+  margin: 0;
+}
+.history li {
+  padding: 2px 0;
+  border-bottom: 1px dashed rgba(0,255,255,0.06); /* Light separator */
+  font-size: 13px;
+  color: #9ef;                     /* Text color */
+}

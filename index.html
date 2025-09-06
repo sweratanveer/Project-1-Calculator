@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Calculator</title>
+  <!-- Link to external CSS file for styling the calculator -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    
+  <!-- Main container for the calculator -->
+  <div class="calculator">
+
+    <!-- Title of the calculator -->
+    <div class="bg-title">Swera's 1st Project Calculator</div>
+
+    <!-- Expression display: shows the ongoing calculation expression -->
+    <div id="exprDisplay"></div>
+
+    <!-- Main display: shows current number or result; readonly so user can't type directly -->
+    <input id="display" type="text" value="0" readonly>
+
+    <!-- Calculator buttons container -->
+    <div class="buttons-grid">
+      <!-- Row 1: All Clear, Clear Entry, Backspace, Divide -->
+      <button id="allClear" class="op">AC</button> <!-- Clears all input -->
+      <button id="clearEntry" class="op">CE</button> <!-- Clears the current entry -->
+      <button id="backspace" class="op">⌫</button> <!-- Deletes last digit -->
+      <button data-action="operator" data-value="/" class="op">÷</button> <!-- Division operator -->
+
+      <!-- Row 2: Memory buttons -->
+      <button id="mc" class="mem">MC</button> <!-- Memory Clear -->
+      <button id="mr" class="mem">MR</button> <!-- Memory Recall -->
+      <button id="mPlus" class="mem">M+</button> <!-- Add current value to memory -->
+      <button id="mMinus" class="mem">M-</button> <!-- Subtract current value from memory -->
+
+      <!-- Row 3: Numbers 7, 8, 9 and Multiply -->
+      <button data-value="7">7</button>
+      <button data-value="8">8</button>
+      <button data-value="9">9</button>
+      <button data-action="operator" data-value="*" class="op">×</button> <!-- Multiplication operator -->
+
+      <!-- Row 4: Numbers 4, 5, 6 and Subtract -->
+      <button data-value="4">4</button>
+      <button data-value="5">5</button>
+      <button data-value="6">6</button>
+      <button data-action="operator" data-value="-" class="op">−</button> <!-- Subtraction operator -->
+
+      <!-- Row 5: Numbers 1, 2, 3 and Add -->
+      <button data-value="1">1</button>
+      <button data-value="2">2</button>
+      <button data-value="3">3</button>
+      <button data-action="operator" data-value="+" class="op">+</button> <!-- Addition operator -->
+
+      <!-- Row 6: Plus/Minus, 0, Decimal, Equals -->
+      <button id="plusMinus">±</button> <!-- Toggle positive/negative -->
+      <button data-value="0">0</button>
+      <button data-value=".">.</button> <!-- Decimal point -->
+      <button id="equals">=</button> <!-- Calculate result -->
+    </div>
+
+    <!-- History section to show previous calculations -->
+    <div class="history">
+      <h4>History</h4>
+      <ul id="historyList"></ul> <!-- List of previous expressions/results -->
+    </div>
+  </div>
+
+  <!-- Link to external JavaScript file to handle calculator functionality -->
+  <script src="script.js"></script>
+</body>
+</html>
